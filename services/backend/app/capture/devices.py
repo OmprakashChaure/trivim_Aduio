@@ -11,7 +11,6 @@ import pyaudiowpatch as pyaudio
 
 Source = Literal["microphone", "system"]
 LOOPBACK_SUFFIX = " [Loopback]"
-CHUNKS_PER_SECOND = 20
 
 # PortAudio keeps one state for the whole process and crashes it when two threads set up, list, open or close at once.
 _portaudio = threading.RLock()
@@ -146,7 +145,8 @@ class WindowsAudio:
             with _portaudio:
                 stream = self._audio.open(
                     format=pyaudio.paInt16, channels=device.channels, rate=device.sample_rate, input=True, input_device_index=device.index,
-                    frames_per_buffer=device.sample_rate // CHUNKS_PER_SECOND, start=False, stream_callback=received,
+                    # Let WASAPI choose its callback buffer; a forced size can fail when the stream starts.
+                    frames_per_buffer=0, start=False, stream_callback=received,
                 )
         except (OSError, ValueError):
             raise open_error(device) from None

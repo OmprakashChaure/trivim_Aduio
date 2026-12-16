@@ -246,6 +246,24 @@ def test_listing_tells_microphones_from_loopback_copies(monkeypatch):
         assert error.value.code == code and words in error.value.message
 
 
+def test_wasapi_chooses_callback_buffer_size(monkeypatch):
+    opened = {}
+
+    class PortAudio:
+        def open(self, **options):
+            opened.update(options)
+            return object()
+
+        def terminate(self):
+            pass
+
+    monkeypatch.setattr(devices_module.pyaudio, "PyAudio", PortAudio)
+    audio = WindowsAudio()
+    stream = audio.open(MIC, lambda _: None)
+    assert stream.device == MIC
+    assert opened["frames_per_buffer"] == 0
+
+
 def test_windows_permission_is_read_from_every_switch(monkeypatch):
     values = {}
 
