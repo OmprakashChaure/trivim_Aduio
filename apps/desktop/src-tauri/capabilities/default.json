@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Local desktop application permissions",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-open", "dialog:allow-save",
+    "autostart:allow-enable", "autostart:allow-disable", "autostart:allow-is-enabled",
+    "opener:allow-reveal-item-in-dir",
+    { "identifier": "opener:allow-open-url", "allow": [{ "url": "https://platform.openai.com/*" }, { "url": "https://developers.deepgram.com/*" }, { "url": "https://docs.cloud.google.com/*" }, { "url": "https://www.assemblyai.com/*" }, { "url": "https://elevenlabs.io/*" }, { "url": "https://docs.speechmatics.com/*" }, { "url": "https://docs.sarvam.ai/*" }] }
+  ]
+}

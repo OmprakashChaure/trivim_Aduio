@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+.venv/
+__pycache__/
+.pytest_cache/
+*.tsbuildinfo
+apps/desktop/src-tauri/gen/
+packaging/ffmpeg/bin/
+packaging/ffmpeg/LICENSE.txt
+work/
+release/*.exe

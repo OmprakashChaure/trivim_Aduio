@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS recordings(id TEXT PRIMARY KEY,title TEXT NOT NULL,source_type TEXT NOT NULL CHECK(source_type IN ('file','microphone','system','combined')),original_filename TEXT,media_path TEXT,duration_ms INTEGER,status TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,retain_audio INTEGER NOT NULL DEFAULT 1,metadata_json TEXT NOT NULL DEFAULT '{}');
+CREATE INDEX IF NOT EXISTS idx_recordings_created ON recordings(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_recordings_status ON recordings(status);
+CREATE TABLE IF NOT EXISTS transcription_jobs(id TEXT PRIMARY KEY,recording_id TEXT NOT NULL REFERENCES recordings(id) ON DELETE CASCADE,provider_key TEXT NOT NULL,model TEXT,mode TEXT NOT NULL,language_mode TEXT NOT NULL,requested_language TEXT,status TEXT NOT NULL,progress_value REAL,provider_job_id TEXT,error_code TEXT,error_message_safe TEXT,created_at TEXT NOT NULL,started_at TEXT,completed_at TEXT);
+CREATE INDEX IF NOT EXISTS idx_jobs_recording_status ON transcription_jobs(recording_id,status);
+CREATE TABLE IF NOT EXISTS transcripts(id TEXT PRIMARY KEY,recording_id TEXT NOT NULL REFERENCES recordings(id) ON DELETE CASCADE,job_id TEXT REFERENCES transcription_jobs(id) ON DELETE SET NULL,raw_text TEXT NOT NULL DEFAULT '',edited_text TEXT NOT NULL DEFAULT '',language TEXT,revision INTEGER NOT NULL DEFAULT 1,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_transcripts_recording ON transcripts(recording_id);
+CREATE TABLE IF NOT EXISTS transcript_segments(id TEXT PRIMARY KEY,transcript_id TEXT NOT NULL REFERENCES transcripts(id) ON DELETE CASCADE,sequence INTEGER NOT NULL,start_ms INTEGER,end_ms INTEGER,text TEXT NOT NULL,is_final INTEGER NOT NULL DEFAULT 1,speaker_id TEXT,source_track TEXT,confidence REAL,UNIQUE(transcript_id,sequence));
+CREATE INDEX IF NOT EXISTS idx_segments_transcript_sequence ON transcript_segments(transcript_id,sequence);
+CREATE TABLE IF NOT EXISTS transcript_revisions(id TEXT PRIMARY KEY,transcript_id TEXT NOT NULL REFERENCES transcripts(id) ON DELETE CASCADE,revision_number INTEGER NOT NULL,text_snapshot TEXT NOT NULL,created_at TEXT NOT NULL,UNIQUE(transcript_id,revision_number));
+CREATE TABLE IF NOT EXISTS app_settings(key TEXT PRIMARY KEY,value_json TEXT NOT NULL,updated_at TEXT NOT NULL);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES (1);

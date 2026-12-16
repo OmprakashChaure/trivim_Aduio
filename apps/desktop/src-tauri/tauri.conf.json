@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Trivim",
+  "version": "1.0.0",
+  "identifier": "com.trivim.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "label": "main", "title": "Trivim", "width": 1240, "height": 820, "minWidth": 990, "minHeight": 650, "center": true, "visible": false }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset:; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:* ws://127.0.0.1:*; font-src 'self' data:; media-src http://127.0.0.1:*"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": false,
+    "publisher": "Trivim",
+    "shortDescription": "Record, transcribe and export audio",
+    "icon": ["icons/32x32.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "windows": { "nsis": { "installerIcon": "icons/icon.ico", "displayLanguageSelector": false, "languages": ["English"] } }
+  }
+}

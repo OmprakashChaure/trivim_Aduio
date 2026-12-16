@@ -1,0 +1,1 @@
+"""Trivim local service."""

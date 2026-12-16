@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "resources": {
+      "../../../work/backend-dist/trivim-backend/": "backend/",
+      "../../../packaging/ffmpeg/bin/": "ffmpeg/bin/",
+      "../../../packaging/ffmpeg/LICENSE.txt": "licences/FFMPEG_LICENCE.txt",
+      "../../../packaging/licences/": "licences/"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper" },
+      "nsis": { "installMode": "currentUser", "installerHooks": "installer-hooks.nsh", "startMenuFolder": "Trivim" }
+    }
+  }
+}
